@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOAT ROADMAP - Meme Coin Edition</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Loud, comic-style fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Neo-Brutalist Theme Variables */
+        :root {
+            --bg-yellow: #facc15; 
+            --brutal-black: #09090b;
+        }
+
+        body {
+            background-color: var(--bg-yellow);
+            color: var(--brutal-black);
+            font-family: 'Space Mono', monospace;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle, #000000 2px, transparent 2px);
+            background-size: 40px 40px;
+            background-position: 0 0;
+            background-color: #facc15;
+        }
+
+        /* Typography */
+        .font-comic { font-family: 'Bangers', cursive; letter-spacing: 2px; }
+        
+        /* Brutalist Component Styles */
+        .brutal-border { border: 4px solid var(--brutal-black); }
+        .brutal-shadow { box-shadow: 8px 8px 0px 0px var(--brutal-black); }
+        .brutal-card {
+            background-color: white;
+            border: 4px solid var(--brutal-black);
+            box-shadow: 8px 8px 0px 0px var(--brutal-black);
+            transition: all 0.1s ease;
+        }
+        .brutal-button {
+            background-color: white;
+            border: 4px solid var(--brutal-black);
+            box-shadow: 6px 6px 0px 0px var(--brutal-black);
+            transition: all 0.1s ease;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+        .brutal-button:active {
+            transform: translate(6px, 6px);
+            box-shadow: 0px 0px 0px 0px var(--brutal-black);
+        }
+        .brutal-button.active-state {
+            background-color: var(--bg-yellow);
+            transform: translate(6px, 6px);
+            box-shadow: 0px 0px 0px 0px var(--brutal-black);
+        }
+
+        /* The Main Crypto Widget Style */
+        .crypto-widget {
+            background-color: #18181b;
+            color: white;
+            border: 6px solid var(--brutal-black);
+            box-shadow: 12px 12px 0px 0px var(--brutal-black);
+        }
+
+        /* Marquee Animation */
+        .marquee-container {
+            width: 100vw; overflow: hidden; background: var(--brutal-black); color: var(--bg-yellow);
+            border-top: 6px solid var(--brutal-black); border-bottom: 6px solid var(--brutal-black);
+            padding: 10px 0;
+        }
+        .marquee-track { display: flex; width: max-content; animation: marquee 10s linear infinite; }
+        .marquee-text { font-family: 'Bangers', cursive; font-size: 3rem; white-space: nowrap; padding-right: 2rem; }
+        @keyframes marquee { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }
+
+        /* Scrollytelling Reveal */
+        .reveal-section {
+            opacity: 0; transform: translateY(20px);
+            display: none;
+            transition: all 0.4s ease-out;
+        }
+        .reveal-section.visible { opacity: 1; transform: translateY(0); }
+        #sec-college { display: block; opacity: 1; transform: translateY(0); }
+
+        /* Effects */
+        .shake-screen { animation: shake 0.3s ease-in-out; }
+        @keyframes shake { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(-10px, 10px); } 50% { transform: translate(10px, -10px); } 75% { transform: translate(-10px, -10px); } }
+        
+        .greyscale-screen { filter: grayscale(100%) contrast(150%); transition: filter 0.5s ease-in-out; }
+
+        /* Fatal Error Screen */
+        #fatal-error {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: #ef4444; 
+            z-index: 9999; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+        }
+    </style>
+</head>
+<body id="main-body">
+
+    <!-- AUDIO SOUNDBOARD (Hidden) with Exact Filenames -->
+    <audio id="sfx-college" src="Green Screen Laughing Dog Meme.mp3.mpeg" preload="auto"></audio>
+    <audio id="sfx-year" src="small Fahh - meme sound effect.mp3.mpeg" preload="auto"></audio>
+    <audio id="sfx-ego" src="Among Us Impostor Sound Effect.mp3.mpeg" preload="auto"></audio>
+    <audio id="sfx-resume" src="I've Got This FAAAAAAH Meme Sound Effect.mp3.mpeg" preload="auto"></audio>
+    <audio id="sfx-ai-result" src="Oh my god! Wow! - Meme.mp3.mpeg" preload="auto"></audio>
+    <audio id="sfx-goats" src="Plankton Aughhhhh - Funny MEME Sound Effect.mp3.mpeg" preload="auto"></audio>
+
+    <!-- Top Marquee -->
+    <div class="marquee-container fixed top-0 z-40">
+        <div class="marquee-track">
+            <span class="marquee-text">🚀 GET PLACED OR GET RUGGED 🚀 BUY ROADMAP NOW 🚀 1000X GUARANTEED (NOT FINANCIAL ADVICE) 🚀</span>
+            <span class="marquee-text">🚀 GET PLACED OR GET RUGGED 🚀 BUY ROADMAP NOW 🚀 1000X GUARANTEED (NOT FINANCIAL ADVICE) 🚀</span>
+        </div>
+    </div>
+
+    <!-- Fatal Error (Goated Trap) -->
+    <div id="fatal-error">
+        <h1 class="font-comic text-7xl md:text-9xl text-black brutal-shadow bg-white px-8 py-4 brutal-border transform -rotate-3 mb-8">RUG PULLED</h1>
+        <p class="text-2xl max-w-4xl px-8 py-6 font-bold bg-black text-white brutal-border brutal-shadow">
+            "There are only two GOATS. Leave the website. If you are goated you would have never entered the website."
+        </p>
+    </div>
+
+    <!-- Brutalist Alert Modal -->
+    <div id="alert-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm flex justify-center items-center hidden z-50 p-4">
+        <div class="bg-yellow-400 brutal-border brutal-shadow p-8 max-w-md w-full text-center transform transition-transform scale-95" id="modal-box">
+            <h2 class="font-comic text-4xl mb-6 text-black border-b-4 border-black pb-2">ALERT</h2>
+            <p id="alert-text" class="text-xl font-bold text-black mb-8"></p>
+            <button onclick="closeModal()" class="w-full brutal-button py-4 text-xl bg-white hover:bg-gray-100">
+                UNDERSTOOD
+            </button>
+        </div>
+    </div>
+
+    <!-- Hidden Resume Upload Input -->
+    <input type="file" id="resume-upload" class="hidden" accept=".pdf" onchange="handleResumeUpload()">
+
+    <!-- Main Content Area -->
+    <main class="max-w-4xl mx-auto px-4 pt-32 pb-64 flex flex-col items-center relative z-10">
+        
+        <h1 class="font-comic text-7xl md:text-[8rem] leading-none text-center text-black mb-12 drop-shadow-[6px_6px_0px_#fff] transform -rotate-2">
+            WE GIVE ROADMAP.<br>YOU FOLLOW.
+        </h1>
+
+        <!-- The Crypto Widget Container -->
+        <div class="crypto-widget w-full rounded-xl p-6 md:p-10 relative overflow-hidden" id="main-widget">
+            <!-- Header inside Widget -->
+            <div class="flex justify-between items-end mb-8 border-b-4 border-gray-700 pb-4">
+                <div>
+                    <p class="text-yellow-400 font-bold mb-1">TOTAL EGO RAISED</p>
+                    <h2 class="font-comic text-5xl md:text-6xl text-white">0.00 IQ</h2>
+                </div>
+                <div class="bg-yellow-400 text-black font-comic text-2xl px-4 py-1 brutal-border transform rotate-3">
+                    STAGE <span id="stage-counter">1</span>/5
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full bg-gray-800 h-6 brutal-border mb-2 relative">
+                <div id="progress-fill" class="bg-yellow-400 h-full w-[20%] transition-all duration-500 border-r-4 border-black"></div>
+            </div>
+            <p class="text-right text-sm text-gray-400 font-bold mb-10">NEXT TIER: UNEMPLOYMENT</p>
+
+            <!-- SECTION 1: College -->
+            <section id="sec-college">
+                <p class="text-yellow-400 font-bold mb-3 uppercase">Select Chain (College)</p>
+                <div class="relative w-full">
+                    <select id="college-select" onchange="handleCollegeSelection()" class="w-full bg-white text-black brutal-border p-4 text-xl font-bold appearance-none cursor-pointer focus:outline-none">
+                        <option value="" disabled selected>Select an institute...</option>
+                        <option value="RNSIT">RNS INSTITUE OF TECHNOLOGY</option>
+                    </select>
+                    <div class="absolute inset-y-0 right-4 flex items-center pointer-events-none text-black font-bold text-xl">▼</div>
+                </div>
+            </section>
+
+            <!-- SECTION 2: Branch -->
+            <section id="sec-domain" class="mt-10 reveal-section">
+                <p class="text-yellow-400 font-bold mb-3 uppercase">Select Token (Branch)</p>
+                <div class="grid grid-cols-2 gap-4">
+                    <button onclick="handleBranch('CS', this)" class="brutal-button branch-btn py-4 bg-gray-200 text-black flex flex-col items-center">
+                        <span class="text-3xl mb-1">💻</span><span>CS/IT</span>
+                    </button>
+                    <button onclick="handleBranch('MECH', this)" class="brutal-button branch-btn py-4 bg-gray-200 text-black flex flex-col items-center">
+                        <span class="text-3xl mb-1">⚙️</span><span>MECH</span>
+                    </button>
+                    <button onclick="handleBranch('ECE', this)" class="brutal-button branch-btn py-4 bg-gray-200 text-black flex flex-col items-center">
+                        <span class="text-3xl mb-1">📻</span><span>ECE</span>
+                    </button>
+                    <button onclick="handleBranch('CIVIL', this)" class="brutal-button branch-btn py-4 bg-gray-200 text-black flex flex-col items-center">
+                        <span class="text-3xl mb-1">🧱</span><span>CIVIL</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- SECTION 3: Year -->
+            <section id="sec-year" class="mt-10 reveal-section">
+                <p class="text-yellow-400 font-bold mb-3 uppercase">Time Locked (Year)</p>
+                <div class="grid grid-cols-2 gap-4">
+                    <button onclick="handleYear(1, this)" class="brutal-button year-btn py-4 bg-blue-400 text-black">1st Year</button>
+                    <button onclick="handleYear(2, this)" class="brutal-button year-btn py-4 bg-purple-400 text-black">2nd Year</button>
+                    <button onclick="handleYear(3, this)" class="brutal-button year-btn py-4 bg-yellow-400 text-black">3rd Year</button>
+                    <button onclick="handleYear(4, this)" class="brutal-button year-btn py-4 bg-red-400 text-black">4th Year</button>
+                </div>
+            </section>
+
+            <!-- SECTION 4: Ego -->
+            <section id="sec-stand" class="mt-10 reveal-section">
+                <p class="text-yellow-400 font-bold mb-3 uppercase">Verify Wallet (Ego Check)</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <button onclick="handleStand('cooked', this)" class="brutal-button ego-btn py-6 bg-red-500 text-black text-xl">🔥 COOKED</button>
+                    <button onclick="handleStand('intermediate', this)" class="brutal-button ego-btn py-6 bg-blue-300 text-black text-xl">🤡 MID</button>
+                    <button onclick="handleStand('goated', this)" class="brutal-button ego-btn py-6 bg-yellow-400 text-black text-xl">🐐 GOATED</button>
+                    <button onclick="handleStand('cant decide', this)" class="brutal-button ego-btn py-6 bg-gray-400 text-black text-xl">💀 CAN'T DECIDE</button>
+                </div>
+            </section>
+
+            <!-- SECTION 5: Upload Resume -->
+            <section id="sec-resume" class="mt-10 reveal-section">
+                <p class="text-yellow-400 font-bold mb-3 uppercase">Final Verification (Resume)</p>
+                <div class="w-full brutal-border border-dashed border-4 bg-gray-900 p-8 text-center cursor-pointer hover:bg-black transition-colors" onclick="document.getElementById('resume-upload').click()">
+                    <p class="text-white font-bold text-3xl font-comic">CLICK TO UPLOAD RESUME (.PDF)</p>
+                    <p class="text-yellow-400 mt-2 font-bold">Let the AI see how cooked you really are before it judges you.</p>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Bottom Marquee -->
+    <div class="marquee-container fixed bottom-0 z-40">
+        <div class="marquee-track" style="animation-direction: reverse;">
+            <span class="marquee-text">⚠️ SKILL ISSUE DETECTED ⚠️ BAAP KA PAISA BARBAAD ⚠️ SKILL ISSUE DETECTED ⚠️</span>
+            <span class="marquee-text">⚠️ SKILL ISSUE DETECTED ⚠️ BAAP KA PAISA BARBAAD ⚠️ SKILL ISSUE DETECTED ⚠️</span>
+        </div>
+    </div>
+
+    <!-- JavaScript: State Tracking & API Connection -->
+    <script>
+        // Track the user's choices and API result globally
+        let userData = {
+            college: '',
+            branch: '',
+            year: '',
+            stand: '',
+            resumeFile: null
+        };
+        let currentRoadmapData = null;
+
+        // DOM Elements
+        const modal = document.getElementById('alert-modal');
+        const modalBox = document.getElementById('modal-box');
+        const alertText = document.getElementById('alert-text');
+        const body = document.getElementById('main-body');
+        const progressBar = document.getElementById('progress-fill');
+        const stageCounter = document.getElementById('stage-counter');
+        
+        let pendingAction = null; 
+
+        // Sound Player Helper
+        function playSound(audioId) {
+            const audio = document.getElementById(audioId);
+            if (audio) {
+                audio.currentTime = 0; // Reset sound to start
+                audio.play().catch(e => console.log("Audio autoplay blocked by browser, requires user interaction first."));
+            }
+        }
+
+        function updateProgress(stage, percentage) {
+            stageCounter.innerText = stage;
+            progressBar.style.width = percentage + '%';
+        }
+
+        function showModal(msg, action = null) {
+            alertText.innerText = msg;
+            modal.classList.remove('hidden');
+            pendingAction = action;
+            setTimeout(() => { modalBox.classList.remove('scale-95'); modalBox.classList.add('scale-100'); }, 10);
+        }
+
+        function closeModal() {
+            modalBox.classList.remove('scale-100');
+            modalBox.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                if (typeof pendingAction === 'string') unlockSection(pendingAction);
+                else if (typeof pendingAction === 'function') pendingAction(); 
+                pendingAction = null;
+            }, 150); 
+        }
+
+        function unlockSection(sectionId) {
+            const sec = document.getElementById(sectionId);
+            sec.style.display = 'block'; 
+            setTimeout(() => {
+                sec.classList.add('visible');
+                sec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 50);
+        }
+
+        function removeActiveStates(className) {
+            document.querySelectorAll(className).forEach(btn => btn.classList.remove('active-state'));
+        }
+
+        // Logic & Event Handlers
+        function handleCollegeSelection() {
+            const val = document.getElementById('college-select').value;
+            userData.college = val; 
+            if (val === "RNSIT") {
+                playSound('sfx-college'); // TRIGGER LAUGHING DOG
+                body.classList.add('shake-screen');
+                setTimeout(() => body.classList.remove('shake-screen'), 300);
+                updateProgress(2, 40);
+                showModal("namaskara , you just missed IIT", 'sec-domain');
+            }
+        }
+
+        function handleBranch(branch, btnElement) {
+            userData.branch = branch; 
+            removeActiveStates('.branch-btn');
+            btnElement.classList.add('active-state');
+            
+            let roast = "";
+            if(branch === 'CS') roast = "Ah, the 'I want 20 LPA but can't reverse a linked list' crowd.";
+            if(branch === 'MECH') roast = "Bro thinks he's Iron Man. Enjoy your 3.5 LPA mass recruiter.";
+            if(branch === 'ECE') roast = "Stuck between coding and circuits, master of none.";
+            if(branch === 'CIVIL') roast = "Bob the Builder! How's that unpaid internship going?";
+            
+            updateProgress(3, 60);
+            showModal(roast, 'sec-year');
+        }
+
+        function handleYear(year, btnElement) {
+            playSound('sfx-year'); // TRIGGER SMALL FAHH
+            userData.year = year; 
+            removeActiveStates('.year-btn');
+            btnElement.classList.add('active-state');
+
+            if (year === 1) {
+                updateProgress(4, 80);
+                showModal("Oh, sweet summer child. Enjoy the college life while it lasts.", 'sec-stand');
+            } else if (year === 2) {
+                updateProgress(4, 80);
+                showModal("Welcome to DSA. Say goodbye to your social life.", 'sec-stand');
+            } else if (year === 3) {
+                body.classList.add('greyscale-screen');
+                updateProgress(4, 80);
+                showModal("what were you doing last two years, baap ka paisa barbaad", 'sec-stand');
+            } else if (year === 4) {
+                showModal("take a drop from a good height", () => {
+                    window.location.reload(); 
+                });
+            }
+        }
+
+        function handleStand(level, btnElement) {
+            playSound('sfx-ego'); // TRIGGER AMONG US IMPOSTER
+            userData.stand = level; 
+            
+            if (level === 'goated') {
+                const fatalDiv = document.getElementById('fatal-error');
+                fatalDiv.style.display = 'flex';
+                document.body.style.overflow = 'hidden'; 
+                return;
+            } 
+            
+            removeActiveStates('.ego-btn');
+            btnElement.classList.add('active-state');
+
+            updateProgress(5, 95);
+            showModal("One last step. Hand over the resume so the AI can judge you properly.", 'sec-resume');
+        }
+
+        function handleResumeUpload() {
+            const input = document.getElementById('resume-upload');
+            if(input.files.length > 0) {
+                playSound('sfx-resume'); // TRIGGER I'VE GOT THIS FAAAAAAH
+                userData.resumeFile = input.files[0]; 
+                
+                showModal(`Parsing ${input.files[0].name}... \n\nVerdict: ABSOLUTELY COOKED. Fetching AI Roadmap...`, () => {
+                    fetchRoadmapFromAI();
+                });
+            }
+        }
+
+        function sendEmailOnDemand() {
+            const emailInput = document.getElementById('target-email').value;
+            const statusText = document.getElementById('email-status');
+
+            if (!emailInput || !emailInput.includes('@')) {
+                statusText.innerText = "ENTER A VALID EMAIL, CLOWN.";
+                statusText.className = "mt-4 font-bold text-sm text-red-500 block";
+                return;
+            }
+
+            statusText.innerText = "SENDING TO YOUR INBOX...";
+            statusText.className = "mt-4 font-bold text-sm text-yellow-400 block animate-pulse";
+
+            fetch('/api/send_roadmap_email', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    email: emailInput,
+                    roadmap: currentRoadmapData,
+                    student_info: {
+                        college: userData.college,
+                        branch: userData.branch,
+                        year: userData.year
+                    }
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if(data.status === 'success') {
+                    statusText.innerText = "EMAIL SENT! GO CHECK YOUR INBOX.";
+                    statusText.className = "mt-4 font-bold text-sm text-green-400 block";
+                } else {
+                    statusText.innerText = "ERROR: " + data.message;
+                    statusText.className = "mt-4 font-bold text-sm text-red-500 block";
+                }
+            })
+            .catch(err => {
+                statusText.innerText = "NETWORK ERROR. RIP.";
+                statusText.className = "mt-4 font-bold text-sm text-red-500 block";
+            });
+        }
+
+        // Connect to local Flask API and send the physical file
+        function fetchRoadmapFromAI() {
+            const widget = document.getElementById('main-widget');
+            
+            // Render Loading State
+            widget.innerHTML = `<div class="flex justify-center items-center h-64"><h2 class="font-comic text-5xl text-yellow-400 animate-pulse text-center">AI IS READING YOUR RESUME...</h2></div>`;
+
+            // Pack the data and the file into FormData
+            const formData = new FormData();
+            formData.append('college', userData.college);
+            formData.append('branch', userData.branch);
+            formData.append('year', userData.year);
+            formData.append('stand', userData.stand);
+            if (userData.resumeFile) {
+                formData.append('resume', userData.resumeFile);
+            }
+
+            fetch('/api/generate_roadmap', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if(data.status === 'success') {
+                    
+                    playSound('sfx-ai-result'); // TRIGGER OH MY GOD WOW
+                    currentRoadmapData = data.roadmap;
+
+                    // Build the brutalist timeline HTML
+                    let timelineHTML = `<div class="relative border-l-8 border-white ml-4 pl-8 space-y-10 my-8">`;
+                    
+                    data.roadmap.forEach((step, index) => {
+                        timelineHTML += `
+                            <div class="relative group">
+                                <div class="absolute -left-[48px] top-0 w-8 h-8 bg-yellow-400 border-4 border-black rounded-full group-hover:scale-125 transition-transform shadow-[4px_4px_0px_rgba(0,0,0,1)]"></div>
+                                <div class="bg-white brutal-border brutal-shadow p-6 transform transition-transform hover:-translate-y-2">
+                                    <h3 class="font-comic text-3xl text-black border-b-4 border-black pb-2 mb-3">#${index + 1}: ${step.title}</h3>
+                                    <p class="font-mono text-lg text-black font-bold leading-relaxed">${step.desc}</p>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    timelineHTML += `</div>`; 
+
+                    // Inject Timeline + Email Form + Contact Info
+                    widget.innerHTML = `
+                        <h2 class="font-comic text-5xl text-yellow-400 mb-6 border-b-4 border-white pb-2">AI VERDICT & ROADMAP</h2>
+                        
+                        <div class="h-[400px] overflow-y-auto pr-4 custom-scrollbar">
+                            ${timelineHTML}
+                        </div>
+
+                        <!-- NEW: Email Delivery Section -->
+                        <div class="mt-12 bg-white brutal-border brutal-shadow p-6 text-left">
+                            <h3 class="font-comic text-3xl mb-4 text-black">SAVE THIS GARBAGE TO YOUR INBOX</h3>
+                            <div class="flex flex-col md:flex-row gap-4">
+                                <input type="email" id="target-email" placeholder="enter your email..." class="flex-1 brutal-border p-4 font-bold text-black text-lg focus:outline-none focus:bg-yellow-100 transition-colors">
+                                <button onclick="sendEmailOnDemand()" class="brutal-button bg-blue-400 px-8 py-4 text-black text-xl hover:bg-blue-500">SEND IT</button>
+                            </div>
+                            <p id="email-status" class="mt-4 font-bold text-lg hidden"></p>
+                        </div>
+                        
+                        <!-- The GOATS Contact Info Section with Sound Trigger on Hover -->
+                        <div onmouseenter="playSound('sfx-goats')" class="mt-12 bg-yellow-400 text-black brutal-border brutal-shadow p-6 text-left transform transition-transform hover:scale-[1.02] cursor-help">
+                            <h3 class="font-comic text-4xl mb-6 border-b-4 border-black pb-2">FOR MORE INFO: GOATS CONTACT</h3>
+                            <ul class="space-y-4 font-mono font-bold text-lg">
+                                <li class="bg-white p-4 brutal-border flex flex-col md:flex-row justify-between items-start md:items-center">
+                                    <span class="text-3xl font-black font-comic">🐐 MOHITH</span>
+                                    <span class="bg-black text-white px-4 py-2 text-sm mt-3 md:mt-0 transform -rotate-2 brutal-border">searching for purpose in life (out of order)</span>
+                                </li>
+                                <li class="bg-white p-4 brutal-border flex flex-col md:flex-row justify-between items-start md:items-center">
+                                    <span class="text-3xl font-black font-comic">🐐 NEHAL</span>
+                                    <span class="bg-red-500 text-white px-4 py-2 text-sm mt-3 md:mt-0 transform rotate-1 brutal-border">he is in WANTED list (if you find him give us info)</span>
+                                </li>
+                                <li class="bg-white p-4 brutal-border flex flex-col md:flex-row justify-between items-start md:items-center">
+                                    <span class="text-3xl font-black font-comic">🐐 MANIKANTA</span>
+                                    <span class="bg-blue-300 text-black px-4 py-2 text-sm mt-3 md:mt-0 transform -rotate-1 brutal-border">searching for a job</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <button onclick="window.location.reload()" class="w-full mt-10 brutal-button py-4 text-xl bg-white hover:bg-gray-100">
+                            START OVER (IF YOU DARE)
+                        </button>
+                    `;
+                } else {
+                    widget.innerHTML = `
+                        <div class="bg-white p-8 brutal-border brutal-shadow text-center">
+                            <h2 class="text-red-500 font-bold text-4xl font-comic mb-4">API ERROR!</h2>
+                            <p class="font-mono text-black font-bold text-lg">${data.message}</p>
+                        </div>
+                        <button onclick="window.location.reload()" class="w-full mt-10 brutal-button py-4 text-xl bg-white hover:bg-gray-100">
+                            TRY AGAIN
+                        </button>
+                    `;
+                }
+            })
+            .catch(error => {
+                widget.innerHTML = `
+                    <h2 class="text-red-500 font-bold text-3xl font-comic text-center mt-20 mb-6">FAILED TO CONNECT TO BACKEND.<br><span class="text-xl text-white">Ensure app.py is running on port 5000</span></h2>
+                    <button onclick="window.location.reload()" class="w-full brutal-button py-4 text-xl bg-white hover:bg-gray-100">
+                        REFRESH
+                    </button>
+                `;
+            });
+        }
+    </script>
+</body>
+</html>
